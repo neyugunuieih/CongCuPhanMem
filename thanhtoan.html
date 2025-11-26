@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh Toán Vé</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo"><a href="index.html">METIZ MOVIE</a></div>
+    </header>
+
+    <main class="container">
+        <h2 class="title-header">Thanh Toán Đơn Hàng</h2>
+
+        <form id="paymentForm">
+            <div class="payment-layout">
+                <div class="payment-methods">
+                    <h3 style="margin-bottom: 20px;">Chọn phương thức thanh toán</h3>
+                    
+                    <div class="method-item">
+                        <input type="radio" name="payment" id="atm" checked>
+                        <label for="atm">Thẻ ATM nội địa / Internet Banking</label>
+                    </div>
+
+                    <div class="method-item">
+                        <input type="radio" name="payment" id="visa">
+                        <label for="visa">Thẻ Quốc Tế (Visa, Master, JCB)</label>
+                    </div>
+
+                    <div class="method-item">
+                        <input type="radio" name="payment" id="momo">
+                        <label for="momo">Ví Điện Tử Momo</label>
+                    </div>
+
+                    <h3 style="margin: 20px 0;">Thông tin người đặt</h3>
+                    <label for="fullname">Họ và tên</label>
+                    <input type="text" id="fullname" placeholder="Nguyễn Văn A" required>
+                    
+                    <label for="phone">Số điện thoại</label>
+                    <input type="tel" id="phone" placeholder="0905xxxxxx" required>
+                </div>
+
+                <div class="order-summary">
+                    <h3 style="border-bottom: 2px solid #ccc; padding-bottom: 10px; margin-bottom: 15px; color: #000;">THÔNG TIN VÉ</h3>
+                    
+                    <p><strong>Phim:</strong> Người Nhện: Du Hành</p>
+                    <p><strong>Rạp:</strong> Metiz Đà Nẵng - Rạp 3</p>
+                    <p><strong>Suất chiếu:</strong> 19:30 - 26/10/2024</p>
+                    <p><strong>Ghế:</strong> G5, G6</p>
+                    <p><strong>Combo:</strong> 1 Bắp, 2 Nước</p>
+                    
+                    <hr style="margin: 20px 0; border: 0; border-top: 1px dashed #333;">
+                    
+                    <div style="display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: bold; color: #d32f2f;">
+                        <span>Tổng tiền:</span>
+                        <span>210.000 đ</span>
+                    </div>
+
+                    <button class="btn-main w-100 mt-10" type="submit">THANH TOÁN NGAY</button>
+                    <p style="font-size: 0.8rem; margin-top: 10px; text-align: center; color: #666;">
+                        Bằng việc click vào nút thanh toán, bạn đồng ý với điều khoản của chúng tôi.
+                    </p>
+                </div>
+            </div>
+        </form>
+    </main>
+
+    <script>
+        document.getElementById('paymentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const btn = document.querySelector('.btn-main');
+            const originalText = btn.innerText;
+            btn.innerText = 'Đang xử lý...';
+            btn.style.opacity = '0.7';
+
+            setTimeout(function() {
+                window.location.href = 'payment_success.html';
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

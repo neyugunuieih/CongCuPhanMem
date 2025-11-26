@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metiz Style Cinema - Trang Chủ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">METIZ MOVIE</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Phim Đang Chiếu</a></li>
+                <li><a href="lichchieu.html">Lịch Chiếu</a></li>
+                <li><a href="khuyenmai.html">Khuyến Mãi</a></li>
+                <li><a href="login.html" class="btn-login">Đăng Nhập</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section style="height: 400px; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://via.placeholder.com/1200x400'); background-size: cover; display: flex; align-items: center; justify-content: center;">
+        <h1 style="font-size: 3rem; text-shadow: 0 0 20px var(--accent-color);">TRẢI NGHIỆM ĐIỆN ẢNH ĐỈNH CAO</h1>
+    </section>
+
+    <main class="container">
+        <div style="margin-bottom: 30px; display: flex; gap: 10px;">
+            <input type="text" placeholder="Tìm kiếm tên phim..." style="max-width: 300px; margin: 0;">
+            <button class="btn-main">Tìm Kiếm</button>
+        </div>
+
+        <h2 class="title-header">Phim Đang Chiếu</h2>
+        
+        <div class="movie-grid">
+            <div class="movie-card">
+                <div class="poster"><img src="img/a1.png" alt="Poster"></div>
+                <div class="movie-info">
+                    <h3>Người Nhện: Du Hành</h3>
+                    <p style="color: #bbb; font-size: 0.9rem;">Hành động • 120p</p>
+                    <a href="movie-detail.html"><button class="btn-main" style="width: 100%; margin-top: 10px;">Đặt Vé</button></a>
+                </div>
+            </div>
+            <div class="movie-card">
+                <div class="poster"><img src="img/a2.png" alt="Poster"></div>
+                <div class="movie-info">
+                    <h3>Người Nhện 1</h3>
+                    <p style="color: #bbb; font-size: 0.9rem;">Hành động • 110p</p>
+                    <a href="movie-detail.html"><button class="btn-main" style="width: 100%; margin-top: 10px;">Đặt Vé</button></a>
+                </div>
+            </div>
+            <div class="movie-card">
+                <div class="poster"><img src="img/a3.png" alt="Poster"></div>
+                <div class="movie-info">
+                    <h3>Người Nhện 2</h3>
+                    <p style="color: #bbb; font-size: 0.9rem;">Hành động • 110p</p>
+                    <a href="movie-detail.html"><button class="btn-main" style="width: 100%; margin-top: 10px;">Đặt Vé</button></a>
+                </div>
+            </div>
+            <div class="movie-card">
+                <div class="poster"><img src="img/a4.png" alt="Poster"></div>
+                <div class="movie-info">
+                    <h3>Người Nhện 3</h3>
+                    <p style="color: #bbb; font-size: 0.9rem;">Hành động • 110p</p>
+                    <a href="movie-detail.html"><button class="btn-main" style="width: 100%; margin-top: 10px;">Đặt Vé</button></a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Metiz Style Cinema Da Nang. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>

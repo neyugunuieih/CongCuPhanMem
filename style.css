@@ -1,0 +1,337 @@
+/* =========================================
+   1. CORE & VARIABLES (CỐT LÕI)
+   ========================================= */
+:root {
+    --primary-color: #2e004b;   /* Tím đậm nền nã */
+    --accent-color: #ff007f;    /* Hồng Neon (Nút bấm, điểm nhấn) */
+    --secondary-color: #00e5ff; /* Xanh ngọc (Hover, Text phụ) */
+    --text-color: #ffffff;
+    --dark-bg: #120024;         /* Nền tối hơn */
+    --card-bg: #3d1466;         /* Nền các khối/thẻ */
+    --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    line-height: 1.6;
+}
+
+a { text-decoration: none; color: white; transition: 0.3s; }
+a:hover { color: var(--secondary-color); }
+
+/* Class tiện ích (Mới thêm để sửa lỗi inline style) */
+.w-100 { width: 100%; }
+.mt-10 { margin-top: 10px; }
+.text-center { text-align: center; }
+.text-accent { color: var(--accent-color); }
+
+/* =========================================
+   2. HEADER & NAVIGATION
+   ========================================= */
+header {
+    background: linear-gradient(90deg, var(--primary-color), #5a108f);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid var(--accent-color);
+    box-shadow: 0 0 15px var(--accent-color);
+    position: relative;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--secondary-color);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+nav ul { display: flex; list-style: none; gap: 20px; }
+
+.btn-login {
+    background: transparent;
+    border: 2px solid var(--secondary-color);
+    padding: 5px 15px;
+    border-radius: 20px;
+    color: white;
+}
+.btn-login:hover { background: var(--secondary-color); color: var(--primary-color); }
+
+/* =========================================
+   3. COMPONENTS (NÚT, FORM, THẺ)
+   ========================================= */
+.container { padding: 2rem 5%; max-width: 1200px; margin: 0 auto; }
+
+.btn-main {
+    background-color: var(--accent-color);
+    color: white; border: none; padding: 10px 25px;
+    font-weight: bold; border-radius: 5px; cursor: pointer;
+    text-transform: uppercase; transition: 0.3s;
+    box-shadow: 0 0 10px var(--accent-color);
+    display: inline-block; text-align: center;
+}
+.btn-main:hover {
+    background-color: var(--secondary-color);
+    box-shadow: 0 0 15px var(--secondary-color);
+    color: var(--primary-color);
+}
+
+.title-header {
+    border-left: 5px solid var(--secondary-color);
+    padding-left: 15px; margin-bottom: 20px;
+    color: var(--accent-color); font-size: 2rem;
+}
+
+/* Forms */
+input, select {
+    width: 100%; padding: 10px; margin: 10px 0;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid var(--primary-color);
+    color: white; border-radius: 5px;
+}
+input:focus, select:focus { outline: none; border-color: var(--secondary-color); }
+label { font-weight: bold; margin-top: 10px; display: block; }
+
+/* Table (Dùng cho Admin, Lịch sử vé) */
+table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+th, td { padding: 12px; text-align: left; border-bottom: 1px solid #444; }
+th { background: var(--primary-color); color: var(--secondary-color); }
+tr:hover { background: rgba(255,255,255,0.05); }
+
+/* =========================================
+   4. HOME PAGE (TRANG CHỦ)
+   ========================================= */
+/* Banner */
+.home-banner {
+    height: 400px;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://via.placeholder.com/1200x400');
+    background-size: cover; background-position: center;
+    display: flex; align-items: center; justify-content: center;
+}
+.home-banner h1 { font-size: 3rem; text-shadow: 0 0 20px var(--accent-color); text-align: center; padding: 0 20px; }
+
+/* Search Bar */
+.search-container { margin-bottom: 30px; display: flex; gap: 10px; flex-wrap: wrap; }
+.search-input { max-width: 300px; margin: 0; }
+
+/* Movie Grid */
+.movie-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+.movie-card { background: var(--card-bg); border-radius: 10px; overflow: hidden; transition: transform 0.3s; }
+.movie-card:hover { transform: translateY(-10px); }
+.poster { height: 300px; background-color: #555; display: flex; align-items: center; justify-content: center; }
+.movie-info { padding: 15px; }
+.movie-meta { color: #bbb; font-size: 0.9rem; margin-bottom: 10px; }
+
+/* =========================================
+   5. AUTH PAGES (ĐĂNG NHẬP/ĐĂNG KÝ)
+   ========================================= */
+.auth-container { display: flex; justify-content: center; align-items: center; min-height: 80vh; padding: 20px; }
+.auth-box {
+    background: var(--card-bg); padding: 40px; border-radius: 15px; width: 100%; max-width: 400px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5); border: 1px solid var(--secondary-color);
+}
+.auth-title { text-align: center; color: var(--secondary-color); margin-bottom: 20px; }
+.auth-link { margin-top: 15px; text-align: center; display: block; font-size: 0.9rem; }
+
+/* =========================================
+   6. MOVIE DETAIL (CHI TIẾT PHIM)
+   ========================================= */
+.backdrop-layer {
+    position: relative;
+    background: url('https://via.placeholder.com/1920x1080') no-repeat center center/cover;
+    padding: 50px 0; margin-bottom: 30px;
+}
+.backdrop-layer::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(18, 0, 36, 0.9); /* Lớp phủ tối màu */
+    z-index: 1;
+}
+.detail-container { position: relative; z-index: 2; display: flex; gap: 40px; align-items: flex-start; }
+.detail-poster-img {
+    width: 300px; border-radius: 10px;
+    box-shadow: 0 0 20px rgba(255, 0, 127, 0.3);
+    border: 2px solid var(--secondary-color);
+}
+.detail-info h1 { font-size: 2.5rem; color: var(--secondary-color); margin-bottom: 10px; text-transform: uppercase; }
+.movie-meta-list { list-style: none; margin-bottom: 20px; color: #ddd; }
+.movie-meta-list li { margin-bottom: 8px; }
+.movie-meta-list strong { color: var(--accent-color); width: 120px; display: inline-block; }
+
+/* Youtube Trailer Responsive */
+.video-wrapper {
+    position: relative; padding-bottom: 56.25%; /* 16:9 */
+    height: 0; overflow: hidden; border-radius: 10px; border: 1px solid #444; margin-top: 20px;
+}
+.video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+
+/* =========================================
+   7. SCHEDULE & BOOKING (LỊCH & ĐẶT VÉ)
+   ========================================= */
+/* Date Tabs */
+.date-tabs { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 20px; }
+.date-tab {
+    background: transparent; border: 1px solid var(--secondary-color); color: white;
+    padding: 10px 20px; border-radius: 5px; cursor: pointer; min-width: 100px; text-align: center;
+}
+.date-tab.active, .date-tab:hover { background: var(--secondary-color); color: var(--primary-color); font-weight: bold; }
+
+/* Schedule Items */
+.schedule-item { background: var(--card-bg); padding: 20px; margin-bottom: 20px; border-radius: 10px; display: flex; gap: 20px; align-items: center; }
+.schedule-poster { width: 100px; border-radius: 5px; object-fit: cover; }
+.time-slots { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.time-btn {
+    background: #222; border: 1px solid #555; padding: 5px 15px; border-radius: 5px; color: #fff; font-size: 0.9rem; display: block;
+}
+.time-btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
+
+/* Seat Selection */
+.screen {
+    background: #fff; height: 50px; width: 80%; margin: 0 auto 50px;
+    box-shadow: 0 10px 50px #fff; transform: perspective(300px) rotateX(-5deg);
+    text-align: center; color: black; font-weight: bold; line-height: 50px;
+}
+.seat-map { display: grid; grid-template-columns: repeat(10, 1fr); gap: 10px; max-width: 600px; margin: 0 auto; }
+.seat { background: #444; height: 40px; border-radius: 5px 5px 0 0; cursor: pointer; }
+.seat.selected { background: var(--accent-color); box-shadow: 0 0 10px var(--accent-color); }
+.seat.sold { background: var(--primary-color); opacity: 0.5; cursor: not-allowed; }
+
+/* =========================================
+   8. PAYMENT & PROMOTION (THANH TOÁN & KM)
+   ========================================= */
+/* Payment Layout */
+.payment-layout { display: flex; gap: 30px; flex-wrap: wrap; }
+.payment-methods { flex: 2; min-width: 300px; }
+.order-summary { flex: 1; background: #fff; color: #333; padding: 20px; border-radius: 10px; height: fit-content; min-width: 300px; }
+.method-item {
+    background: var(--card-bg); padding: 15px; margin-bottom: 10px; border-radius: 5px;
+    display: flex; align-items: center; gap: 10px; border: 1px solid transparent; cursor: pointer;
+}
+.method-item:hover, .method-item input:checked + label { border-color: var(--secondary-color); }
+.method-item input { width: auto; margin: 0; }
+.method-item label { cursor: pointer; width: 100%; font-weight: normal; margin: 0; }
+
+/* Promo Grid */
+.promo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; }
+.promo-card { background: var(--card-bg); border-radius: 10px; overflow: hidden; }
+.promo-img { width: 100%; height: 180px; object-fit: cover; }
+.promo-content { padding: 15px; }
+
+/* =========================================
+   9. ADMIN LAYOUT
+   ========================================= */
+.admin-layout { display: flex; min-height: 100vh; }
+.sidebar {
+    width: 250px; background: #200035; padding: 20px;
+    border-right: 1px solid var(--primary-color); flex-shrink: 0;
+}
+.sidebar ul { list-style: none; display: block; } /* Override flex của nav ul chung */
+.sidebar li { margin-bottom: 15px; }
+.sidebar a { display: block; padding: 10px; border-radius: 5px; background: rgba(255,255,255,0.05); }
+.sidebar a:hover, .sidebar a.active { background: var(--accent-color); }
+.admin-content { flex: 1; padding: 30px; background: #0f0020; overflow-x: auto; }
+
+/* --- CSS BỔ SUNG ĐỂ SỬA LỖI INLINE STYLES --- */
+
+/* Dùng cho Admin Layout */
+.admin-logo { margin-bottom: 30px; font-size: 1.5rem; }
+.mb-15 { margin-bottom: 15px; }
+.btn-edit { color: var(--secondary-color); background: none; border: none; cursor: pointer; }
+.btn-delete { color: red; background: none; border: none; cursor: pointer; }
+
+/* Dùng cho Booking */
+.price-highlight { color: var(--secondary-color); font-size: 1.5rem; font-weight: bold; }
+
+/* Dùng cho Thanh Toán (Sửa lỗi form) */
+.hidden-visually { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+/* =========================================
+   10. FOOTER & RESPONSIVE
+   ========================================= */
+footer {
+    background: var(--primary-color); text-align: center;
+    padding: 2rem; margin-top: 3rem;
+    border-top: 2px solid var(--secondary-color);
+}
+
+@media (max-width: 768px) {
+    /* Header Mobile */
+    header { flex-direction: column; gap: 15px; }
+    nav ul { flex-wrap: wrap; justify-content: center; font-size: 0.9rem; }
+    
+    /* Movie Detail Mobile */
+    .detail-container { flex-direction: column; align-items: center; }
+    .detail-poster-img { width: 200px; }
+    .detail-info { text-align: center; }
+    .movie-meta-list { text-align: left; display: inline-block; }
+    
+    /* Payment & Schedule Mobile */
+    .payment-layout { flex-direction: column; }
+    .schedule-item { flex-direction: column; text-align: center; }
+    
+    /* Admin Mobile */
+    .admin-layout { flex-direction: column; }
+    .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--primary-color); }
+}
+/* --- CSS CHO TRANG SUCCESS --- */
+.success-wrapper {
+    min-height: 60vh;
+    display: flex; align-items: center; justify-content: center;
+}
+
+.success-card {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(0, 229, 255, 0.2); /* Bóng màu xanh ngọc */
+    border: 1px solid var(--secondary-color);
+    animation: fadeInUp 0.5s ease-out;
+}
+
+/* Icon check V màu xanh lá */
+.success-icon {
+    width: 80px; height: 80px;
+    background: #00ff7f; /* Spring Green */
+    color: #000;
+    border-radius: 50%;
+    font-size: 3rem;
+    line-height: 80px;
+    margin: 0 auto 20px;
+    box-shadow: 0 0 20px #00ff7f;
+}
+
+.order-id { color: #888; font-size: 0.9rem; margin-bottom: 20px; }
+
+/* Phần hóa đơn nét đứt */
+.ticket-receipt {
+    background: rgba(0,0,0,0.3);
+    padding: 20px;
+    border-radius: 10px;
+    border: 2px dashed #555;
+    margin: 20px 0;
+    text-align: left;
+}
+
+.receipt-row {
+    display: flex; justify-content: space-between;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 10px;
+}
+.receipt-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.receipt-label { color: #ccc; }
+.receipt-value { font-weight: bold; color: white; text-align: right; }
+.total-row { color: var(--accent-color); font-size: 1.2rem; margin-top: 10px; border-top: 1px solid #555; padding-top: 10px; }
+
+/* Hiệu ứng trồi lên nhẹ */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Ký Thành Viên - Metiz Cinema</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo"><a href="index.html">METIZ MOVIE</a></div>
+    </header>
+
+    <div class="auth-container">
+        <div class="auth-box">
+            <h2 class="auth-title">ĐĂNG KÝ THÀNH VIÊN</h2>
+            
+            <form id="registerForm">
+                <label for="fullname">Họ và tên</label>
+                <input type="text" id="fullname" placeholder="Nhập họ tên đầy đủ" required>
+                
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="Nhập địa chỉ email" required>
+
+                <label for="phone">Số điện thoại</label>
+                <input type="tel" id="phone" placeholder="Nhập số điện thoại" required>
+                
+                <label for="password">Mật khẩu</label>
+                <input type="password" id="password" placeholder="Tối thiểu 6 ký tự" required minlength="6">
+
+                <label for="confirm-password">Nhập lại mật khẩu</label>
+                <input type="password" id="confirm-password" placeholder="Nhập lại mật khẩu bên trên" required>
+
+                <div style="display: flex; align-items: center; gap: 10px; margin: 15px 0;">
+                    <input type="checkbox" id="terms" style="width: auto; margin: 0;" required>
+                    <label for="terms" style="margin: 0; font-weight: normal; font-size: 0.9rem;">
+                        Tôi đồng ý với <a href="#" class="text-accent">Điều khoản sử dụng</a>
+                    </label>
+                </div>
+                
+                <button class="btn-main w-100 mt-10" type="submit">ĐĂNG KÝ NGAY</button>
+            </form>
+
+            <p class="auth-link">
+                Đã có tài khoản? <a href="login.html" class="text-accent">Đăng nhập tại đây</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Ngăn load lại trang
+
+            // Lấy giá trị 2 ô mật khẩu
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+
+            // Kiểm tra mật khẩu có khớp không
+            if (password !== confirmPassword) {
+                alert('Mật khẩu nhập lại không khớp! Vui lòng kiểm tra lại.');
+                return; // Dừng lại, không gửi đi
+            }
+
+            // Hiệu ứng đang xử lý
+            const btn = document.querySelector('.btn-main');
+            btn.innerText = 'Đang tạo tài khoản...';
+            btn.style.opacity = '0.7';
+
+            // Giả lập gửi dữ liệu lên server (đợi 1.5 giây)
+            setTimeout(function() {
+                alert('Đăng ký thành công! Vui lòng đăng nhập.');
+                window.location.href = 'login.html'; // Chuyển về trang đăng nhập
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

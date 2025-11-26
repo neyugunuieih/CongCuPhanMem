@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi Tiết Phim - Metiz Cinema</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">METIZ MOVIE</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Trang Chủ</a></li>
+                <li><a href="lichchieu.html">Lịch Chiếu</a></li>
+                <li><a href="login.html" class="btn-login">Đăng Nhập</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="backdrop-layer">
+        <main class="container detail-container">
+            <div class="poster-wrapper">
+                <img src="img/a3.png" alt="Poster phim Người Nhện" class="detail-poster-img">
+            </div>
+
+            <div class="detail-info">
+                <h1>Người Nhện: Du Hành Vũ Trụ</h1>
+                <p style="font-style: italic; color: #bbb; margin-bottom: 20px;">Spider-Man: Across the Spider-Verse</p>
+
+                <ul class="movie-meta-list">
+                    <li><strong>Khởi chiếu:</strong> 01/06/2024</li>
+                    <li><strong>Thể loại:</strong> Hành động, Hoạt hình, Phiêu lưu</li>
+                    <li><strong>Thời lượng:</strong> 140 phút</li>
+                    <li><strong>Đạo diễn:</strong> Joaquim Dos Santos</li>
+                    <li><strong>Diễn viên:</strong> Shameik Moore, Hailee Steinfeld</li>
+                    <li><strong>Ngôn ngữ:</strong> Tiếng Anh - Phụ đề Tiếng Việt</li>
+                    <li><strong>Độ tuổi:</strong> P - Phổ biến cho mọi lứa tuổi</li>
+                </ul>
+
+                <div class="action-buttons" style="margin-top: 30px;">
+                    <a href="#booking-block"><button class="btn-main" type="button">Mua Vé Ngay</button></a>
+                    <a href="#trailer-block"><button class="btn-main" type="button" style="background: transparent; border: 1px solid white; margin-left: 10px;">Xem Trailer</button></a>
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <h3 style="color: var(--secondary-color); border-bottom: 1px solid #444; padding-bottom: 10px; margin-bottom: 10px;">Nội Dung Phim</h3>
+                    <p style="text-align: justify; color: #ddd;">
+                        Miles Morales tái xuất trong phần tiếp theo của loạt phim hoạt hình từng đoạt giải Oscar - Spider-Verse. Sau khi gặp lại Gwen Stacy, chàng Nhện thân thiện của khu phố Brooklyn bị bắn sang Đa Vũ Trụ và gặp gỡ một đội quân Người Nhện chịu trách nhiệm bảo vệ sự tồn tại của nó. Nhưng khi các anh hùng bất đồng về cách xử lý một mối đe dọa mới, Miles thấy mình phải đối đầu với các Nhện khác.
+                    </p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <section class="container" style="padding-top: 0;">
+        
+        <div id="trailer-block" class="trailer-section">
+            <h2 class="title-header">Trailer Chính Thức</h2>
+            <div class="video-wrapper">
+                <iframe 
+                    src="https://www.youtube.com/embed/cqGjhVJWtEg" 
+                    title="Trailer Phim" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+
+        <div id="booking-block" style="margin-top: 50px;">
+            <h2 class="title-header">Lịch Chiếu</h2>
+            
+            <div class="date-tabs">
+                <button class="date-tab active" type="button">Hôm nay<br>26/10</button>
+                <button class="date-tab" type="button">Ngày mai<br>27/10</button>
+                <button class="date-tab" type="button">Thứ 3<br>28/10</button>
+            </div>
+
+            <div class="schedule-item" style="flex-direction: column; align-items: flex-start;">
+                <h3 style="color: var(--secondary-color);">2D Phụ Đề</h3>
+                <div class="time-slots">
+                    <a href="booking.html" class="time-btn">09:00</a>
+                    <a href="booking.html" class="time-btn">11:30</a>
+                    <a href="booking.html" class="time-btn">14:15</a>
+                    <a href="booking.html" class="time-btn">19:00</a>
+                    <a href="booking.html" class="time-btn">21:30</a>
+                </div>
+            </div>
+            
+            <div class="schedule-item" style="flex-direction: column; align-items: flex-start;">
+                <h3 style="color: var(--secondary-color);">2D Lồng Tiếng</h3>
+                <div class="time-slots">
+                    <a href="booking.html" class="time-btn">10:00</a>
+                    <a href="booking.html" class="time-btn">13:00</a>
+                    <a href="booking.html" class="time-btn">17:45</a>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Metiz Style Cinema Da Nang.</p>
+    </footer>
+</body>
+</html>

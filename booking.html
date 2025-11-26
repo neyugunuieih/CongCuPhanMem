@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đặt Ghế - Metiz Cinema</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        body {
+            background: #0a0a0a;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background: linear-gradient(90deg, #8f00ff, #ff0080);
+            padding: 18px;
+            text-align: center;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .logo a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .title-header {
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #ffcc00;
+        }
+
+        .screen {
+            width: 100%;
+            text-align: center;
+            background: #222;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 25px;
+            border: 2px solid #555;
+        }
+
+        .seat-map {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 10px;
+            justify-items: center;
+            margin-bottom: 30px;
+        }
+
+        .seat {
+            width: 35px;
+            height: 35px;
+            background: #444;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .seat:hover {
+            background: #666;
+        }
+
+        .sold {
+            background: #b30000 !important;
+            cursor: not-allowed;
+        }
+
+        .selected {
+            background: #ff0080 !important;
+            box-shadow: 0 0 10px #ff4dc4;
+        }
+
+        .booking-summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #333;
+        }
+
+        .btn-main {
+            padding: 10px 20px;
+            background: #ff0080;
+            border: none;
+            color: white;
+            border-radius: 6px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .btn-main:hover {
+            background: #ff33a1;
+        }
+
+        .price-highlight {
+            color: #ffcc00;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo"><a href="index.html">METIZ MOVIE</a></div>
+    </header>
+
+    <main class="container">
+        <h2 class="title-header">Chọn Ghế: Người Nhện</h2>
+
+        <div class="screen">MÀN HÌNH CHIẾU</div>
+
+        <div class="seat-map" id="seatMap"></div>
+
+        <div class="booking-summary">
+            <div>
+                <h3>Ghế đang chọn: <span id="selectedSeats">Không có</span></h3>
+                <p>Tổng tiền: <span class="price-highlight" id="totalPrice">0 VNĐ</span></p>
+            </div>
+            <button class="btn-main" onclick="goToPayment()">Thanh Toán Ngay</button>
+        </div>
+        <div class="note-box" style="margin-top:20px; background:#1a1a1a; padding:15px; border-radius:8px; border:1px solid #333;">
+        <h3 style="color:#ffcc00; margin-bottom:10px;">Ghi chú:</h3>
+        <p><span style="display:inline-block; width:18px; height:18px; background:#444; border-radius:4px; margin-right:6px;"></span> Ghế trống</p>
+        <p><span style="display:inline-block; width:18px; height:18px; background:#ff0080; box-shadow:0 0 8px #ff4dc4; border-radius:4px; margin-right:6px;"></span> Ghế bạn đã chọn</p>
+        <p><span style="display:inline-block; width:18px; height:18px; background:#b30000; border-radius:4px; margin-right:6px;"></span> Ghế đã bán</p>
+    </div>
+
+</main>
+
+    <script>
+        const seatMap = document.getElementById("seatMap");
+        const selectedSeatsText = document.getElementById("selectedSeats");
+        const totalPriceText = document.getElementById("totalPrice");
+
+        const ROWS = 4;
+        const COLS = 10;
+        const PRICE = 90000;
+
+        const soldSeats = [2, 17]; // Ghế đã bán
+
+        let selectedSeats = [];
+
+        // Tạo ghế
+        for (let i = 0; i < ROWS * COLS; i++) {
+            const seat = document.createElement("div");
+            seat.classList.add("seat");
+
+            if (soldSeats.includes(i)) seat.classList.add("sold");
+
+            seat.addEventListener("click", () => selectSeat(i, seat));
+            seatMap.appendChild(seat);
+        }
+
+        // Chọn ghế
+        function selectSeat(index, seatElem) {
+            if (seatElem.classList.contains("sold")) return;
+
+            if (seatElem.classList.contains("selected")) {
+                seatElem.classList.remove("selected");
+                selectedSeats = selectedSeats.filter((s) => s !== index);
+            } else {
+                seatElem.classList.add("selected");
+                selectedSeats.push(index);
+            }
+
+            updateSummary();
+        }
+
+        // Cập nhật phần thông tin
+        function updateSummary() {
+            if (selectedSeats.length === 0) {
+                selectedSeatsText.textContent = "Không có";
+            } else {
+                selectedSeatsText.textContent = selectedSeats
+                    .map((i) => `G${Math.floor(i / 10) + 1}${(i % 10) + 1}`)
+                    .join(", ");
+            }
+
+            totalPriceText.textContent =
+                selectedSeats.length * PRICE + " VNĐ";
+        }
+
+        function goToPayment() {
+            if (selectedSeats.length === 0) {
+                alert("Vui lòng chọn ít nhất 1 ghế!");
+                return;
+            }
+            window.location.href = "thanhtoan.html";
+        }
+    </script>
+</body>
+</html>
